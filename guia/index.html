@@ -344,7 +344,7 @@
 <span class="marcao"><span class="nm">Governança de IA</span> <span class="esp">o kit para governar agentes e automações em 3 níveis</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Seu agente pode pagar.</span> <span class="l">Ninguém decidiu isso.</span> <span class="l">A régua R1–R5 decide.</span></span>
 </h1>
-<p class="lead">Hoje o seu agente pode enviar, publicar, pagar ou apagar sem que ninguém tenha decidido isso. Com este kit, ele só faz sozinho o que alguém decidiu, e prova o que fez. Vou mostrar como, em três níveis: Básico, Avançado e Enterprise global.</p>
+<p class="lead">Hoje o seu agente pode enviar, publicar, pagar ou apagar sem que ninguém tenha decidido isso. Com este kit, ele só faz sozinho o que alguém decidiu, e prova o que fez. A régua de risco vai de R1 (só ler) a R5 (pagar ou apagar), e R5 nunca roda sozinho. Vou mostrar como, em três níveis: Básico, Avançado e Enterprise global.</p>
 </div>
 <figure class="f2"><img alt="Banner: Governe seus agentes. Seu agente só faz sozinho o que alguém decidiu, e prova o que fez." height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -432,7 +432,7 @@
 </div>
 </div>
 <h3 style="margin-top:36px">O cruzamento: o que cada agente faz sozinho</h3>
-<p class="sub">Saída real do kit. "Sozinho" executa e registra; "verifica" executa e uma checagem automática confere; "pede" prepara e espera a aprovação de uma pessoa. À esquerda, sem nenhum controle; à direita, com bateria de evals, plano de reversão e permissão específica.</p>
+<p class="sub">Saída real do kit. "Sozinho" executa e registra; "verifica" executa e uma checagem automática confere; "pede" prepara e espera a aprovação de uma pessoa. À esquerda, sem nenhum controle; à direita, com bateria de evals (uma lista fixa de casos de teste que roda a cada troca de modelo e barra a versão que piorou), plano de reversão e permissão específica.</p>
 <div class="matrizes">
 <div class="tabela-wrap mtz">
 <table class="tabela">
@@ -568,7 +568,7 @@
   · crítico falhou: c03
   · regrediu: c03, c07
   · taxa 83% abaixo da meta 90%</pre>
-<p class="mut">E o isolamento, lendo o registro de acessos:</p>
+<p class="mut">E o isolamento, lendo o registro de acessos (dos 4 acessos que cruzaram de um projeto para outro, 2 estavam autorizados; abaixo, os indevidos):</p>
 <pre class="saida">ISOLAMENTO FALHOU — 6 acessos, 4 cruzaram projeto
   ✗ [crítica] monitor (plataforma) escrever em cliente-sul — sessão s4
   ✗ [alta] relatorio (cliente-sul) ler em cliente-norte — sessão s5
@@ -603,7 +603,7 @@
 <h3>Enterprise global</h3>
 <p class="bom">Governar agentes em vários países, fornecedores e leis.</p>
 <p><b>Para quem:</b> empresas que operam em mais de um país, atendem clientes regulados ou usam vários fornecedores de modelo.</p>
-<p><b>O que fazer:</b> transformar as partes 1 e 2 num sistema de gestão de IA (papéis, comitê com dono de negócio, jurídico, segurança e dados, revisão a cada trimestre), no molde do NIST AI RMF ou da ISO/IEC 42001; o mapa de leis por país; a camada de modelos que troca de fornecedor sem reescrever o sistema; a residência de dados por cliente e região; e a resposta a incidente com prazo e dono.</p>
+<p><b>O que fazer:</b> transformar as partes 1 e 2 num sistema de gestão de IA (papéis, comitê com dono de negócio, jurídico, segurança e dados, revisão a cada trimestre), no molde do NIST AI RMF ou da ISO/IEC 42001 (normas que dizem como montar a gestão de IA; a ISO dá certificado); o mapa de leis por país; a camada de modelos que troca de fornecedor sem reescrever o sistema; a residência de dados por cliente e região (onde cada dado fica guardado e processado, porque é a lei daquele lugar que vale; ex.: dado de cliente europeu num servidor na União Europeia, se o contrato ou a lei exigir); e a resposta a incidente com prazo e dono.</p>
 <p class="mut">Cada camada ao lado responde a uma pergunta: o que queremos, o que é permitido, quem faz, quanto pode dar errado, com que modelo, como provamos, quem está olhando, como consertamos sem piorar.</p>
 <p class="mut">Saída real do mapa de leis, só o Brasil (role para o lado para ler a linha inteira):</p>
 <pre class="saida">Mapa de partida para estudo, não é parecer jurídico. Leis mudam: confira a fonte oficial e a data antes de decidir. (consultado em 2026-12-20)
@@ -800,7 +800,7 @@
 <div class="numeros">
 <div class="numero"><b>31</b><span>testes automáticos do kit passando em 20/12/2026: régua, matriz, ficha, evals, evidências, isolamento, valor, maturidade e mapa de leis.</span></div>
 <div class="numero"><b>10</b><span>comandos, todos sem internet e sem dependência além do Python 3.</span></div>
-<div class="numero"><b>3</b><span>línguas na régua, na matriz, no checklist de isolamento e no diagnóstico; os outros comandos respondem em português.</span></div>
+<div class="numero"><b>3</b><span>línguas no guia; no kit, a régua, a classificação de risco, a matriz, o checklist de isolamento e o diagnóstico também saem em inglês e espanhol, e os outros comandos respondem em português.</span></div>
 </div>
 <p class="sub fonte">Fonte: a suíte de testes e os comandos do kit, rodados em 20/12/2026 com Python 3.12.3. Os números da Atlas são de um exemplo fictício.</p>
 </div></section>
