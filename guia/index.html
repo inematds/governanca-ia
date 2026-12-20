@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governança de IA — seu agente só faz sozinho o que alguém decidiu</title>
+<meta name="description" content="Kit gratuito para governar agentes e automações em 3 níveis (Básico, Avançado, Enterprise global) com a régua de risco R1–R5: o que roda sozinho, o que pede aprovação e como provar.">
+<meta property="og:title" content="Seu agente pode pagar e apagar sem ninguém decidir.">
+<meta property="og:description" content="Régua de risco R1–R5, ficha de política, evals, isolamento e mapa de leis, em 3 níveis. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/governanca-ia/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/governanca-ia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/governanca-ia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/governanca-ia/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.paredes{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.paredes li{background:var(--card);border:1px solid var(--line);border-left:4px solid #ef4444;border-radius:12px;padding:14px 16px;color:var(--mut)}
+.paredes b{display:block;color:var(--txt);margin-bottom:4px}
+.passos>*,.passo,.passo>*,.questao,.questao>*,.jl-txt>*{min-width:0}
+.saida{box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:500 .78rem/1.55 'JetBrains Mono',monospace;white-space:pre;color:var(--txt);margin:12px 0;max-width:100%}
+.q-img{aspect-ratio:3/2;margin:0}
+.escada{margin:8px 0 0;padding-left:0;list-style:none}.escada li{margin:6px 0;color:var(--mut)}.escada b{color:var(--txt);display:inline-block;min-width:42px}
+.regua{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.regua li{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);border-left:5px solid var(--c)}
+.regua b{grid-row:span 2;font:800 1rem Sora,sans-serif;color:var(--c);align-self:center}
+.regua span{font-size:.92rem}.regua em{font-style:normal;font-size:.84rem;color:var(--mut)}
+.r1{--c:#10b981}.r2{--c:#84cc16}.r3{--c:#FACC15}.r4{--c:#f97316}.r5{--c:#ef4444}
+.matrizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mtz{margin-top:16px}.mtz .tabela{min-width:420px;font-size:.86rem}
+.mtz caption{caption-side:top;text-align:left;padding:10px 14px 4px;font:700 .85rem Sora,sans-serif;color:var(--mut)}
+.mtz td{text-align:center;font-weight:600}
+.mtz td.so{background:rgba(16,185,129,.16);color:var(--ok)}
+.mtz td.ve{background:rgba(250,204,21,.14);color:var(--amb-t)}
+.mtz td.pe{background:var(--badbg);color:var(--bad)}
+.acao{margin:0 0 10px;font-size:.88rem}
+.mini-regua{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.mini-regua li{font:600 .8rem Inter,sans-serif;padding:7px 10px;border-radius:8px;border:1px solid var(--line);border-left:5px solid var(--c)}
+.mini-regua li.alvo.on{background:rgba(249,115,22,.18);border-color:#f97316}
+.cn-l{margin:10px 0 0;font-size:.86rem;color:var(--mut)}
+.cn-v{margin:10px 0 0;font:800 .92rem Sora,sans-serif;padding:8px 12px;border-radius:10px}
+.cn-v.ruim{background:var(--badbg);color:var(--bad)}
+.casos{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cs{font:600 .72rem 'JetBrains Mono',monospace;text-align:center;padding:9px 0;border-radius:7px;border:1px solid #10b981;background:rgba(16,185,129,.16)}
+.cs.bad.on,.cs.bad2.on{border-color:#ef4444;background:rgba(239,68,68,.2)}
+.cs.bad.on{outline:2px solid #ef4444}
+.barra{position:relative;height:14px;border-radius:7px;background:var(--card);border:1px solid var(--line);margin-top:12px}
+.barra i{display:block;height:100%;border-radius:7px;background:#f97316}
+.barra s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--txt)}
+.camadas{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.camadas li{margin-left:calc(var(--i)*9px);padding:6px 10px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--amb);background:var(--card);display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.camadas b{font:700 .8rem Sora,sans-serif}.camadas span{font-size:.72rem;color:var(--mut)}
+.camadas em{font-style:normal;font-size:.72rem;color:var(--ok);flex-basis:100%}
+.check{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.check .lbl{margin:0 0 6px;font:700 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amb-t)}
+.check ol{margin:0;padding-left:20px}.check li{margin:4px 0;font-size:.92rem}
+.leis th{white-space:nowrap}.leis td{font-size:.9rem}
+@media (max-width:900px){.matrizes{grid-template-columns:1fr}}
+@media (max-width:640px){.paredes{grid-template-columns:1fr}.camadas li{margin-left:calc(var(--i)*4px)}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🛡️ Governança de IA</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">3 partes</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Governança de IA</span> <span class="esp">o kit para governar agentes e automações em 3 níveis</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Seu agente pode pagar.</span> <span class="l">Ninguém decidiu isso.</span> <span class="l">A régua R1–R5 decide.</span></span>
+</h1>
+<p class="lead">Hoje o seu agente pode enviar, publicar, pagar ou apagar sem que ninguém tenha decidido isso. Com este kit, ele só faz sozinho o que alguém decidiu, e prova o que fez. Vou mostrar como, em três níveis: Básico, Avançado e Enterprise global.</p>
+</div>
+<figure class="f2"><img alt="Banner: Governe seus agentes. Seu agente só faz sozinho o que alguém decidiu, e prova o que fez." height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#jeitos">Ver as 3 partes</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. Não precisa programar: a sua IA roda o kit com o seu sim.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Serve para qualquer ferramenta: Claude, Codex, modelos abertos, n8n ou o que você usar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>31 testes do kit passando em 20/12/2026, sem internet e sem instalar nada além do Python.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Painel escuro com cinco interruptores em fila, do verde ao vermelho; o vermelho fica sob uma tampa de segurança com cadeado" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer deixar agentes trabalhando sozinhos sem descobrir depois que um deles mandou, pagou ou apagou o que ninguém autorizou.</strong> Este kit gratuito é um método geral, para qualquer empresa e qualquer ferramenta, em três partes:</p>
+<ul class="tres-j">
+<li><b>Básico:</b> a lista dos agentes com um dono, a régua de risco R1–R5, a ficha de política, o registro e o botão de desligar;</li>
+<li><b>Avançado:</b> cada falha vira teste, o livro de evidências, a separação entre clientes e o valor medido aos 30, 60 e 90 dias;</li>
+<li><b>Enterprise global:</b> o sistema de gestão de IA, o mapa de leis por país, os riscos próprios de agentes e a resposta a incidente.</li>
+</ul>
+<p class="mut">Você decide as regras. O kit confere, mede e acusa o que falta. A empresa Atlas que aparece nos exemplos é <b>fictícia</b>, e os números dela são inventados.</p>
+<h2 style="margin-top:44px">Três estragos que acontecem sem ninguém decidir</h2>
+<ul class="paredes">
+<li><b>O e-mail errado para o cliente.</b> O agente de cobrança "só ia ajudar" e mandou a mensagem com o valor errado, sem ninguém ler antes.</li>
+<li><b>O estorno prometido sem aprovação.</b> O cliente reclamou, o agente prometeu devolver o dinheiro. Ninguém da empresa autorizou.</li>
+<li><b>O cliente vizinho.</b> O agente de monitoramento tinha a chave mais larga da casa e escreveu no projeto de outro cliente.</li>
+</ul>
+<p class="analogia"><b>Como no dia a dia:</b> o estagiário pode pesquisar e escrever rascunho à vontade. Mandar proposta para o cliente, só com o gerente vendo. Fazer transferência do caixa, nunca sozinho. O kit escreve essa regra para cada agente.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mesa com laptop mostrando um fluxo de automação, uma lista com caixas marcadas e um botão vermelho de parada" class="quem-img" height="507" loading="lazy" src="assets/quem-basico.jpg" width="760"/>
+<h3>Você já deixa agentes e automações trabalhando</h3>
+<p>Tem de 1 a 20 agentes, numa equipe ou numa empresa pequena. Quer saber o que existe, quem responde por cada um e o que nunca pode rodar sozinho.</p>
+<p class="usa"><b>Usa:</b> a Parte 1 — Básico</p></article>
+<article class="pub"><img alt="Cofres de vidro separados, cada um com a sua chave; uma chave indo para o cofre vizinho é barrada por luz vermelha" class="quem-img" height="507" loading="lazy" src="assets/quem-avancado.jpg" width="760"/>
+<h3>Você atende vários clientes ou projetos com agentes</h3>
+<p>São dezenas de agentes e você troca de modelo com frequência. Quer provar que a troca não piorou nada e que um cliente não enxerga o outro.</p>
+<p class="usa"><b>Usa:</b> a Parte 2 — Avançado</p></article>
+<article class="pub"><img alt="Globo de vidro escuro sobre uma mesa de reunião vazia, com linhas de luz ligando continentes" class="quem-img" height="507" loading="lazy" src="assets/quem-enterprise.jpg" width="760"/>
+<h3>Sua empresa opera em vários países</h3>
+<p>Atende clientes regulados, usa mais de um fornecedor de modelo e precisa responder a leis diferentes. Quer um sistema de gestão, não um monte de regras soltas.</p>
+<p class="usa"><b>Usa:</b> a Parte 3 — Enterprise global</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner: Governe seus agentes, com seis cartões: régua R1–R5, ficha de política, evals de regressão, isolamento por cliente, mapa de leis e valor medido" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Duas réguas e 4 passos</h2>
+<p class="sub">O erro mais comum é tratar "o quanto o agente faz sozinho" e "o quanto pode dar errado" como a mesma coisa. São duas réguas diferentes.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Autonomia: AL1 a AL6</h3>
+<p class="mut">Quanto o agente trabalha sem você.</p>
+<ol class="escada">
+<li><b>AL1</b> você faz tudo</li>
+<li><b>AL2</b> a IA sugere</li>
+<li><b>AL3</b> trabalha junto, passo a passo</li>
+<li><b>AL4</b> prepara tudo e você confere antes de sair</li>
+<li><b>AL5</b> roda sozinha, com horário, regra e alarme</li>
+<li><b>AL6</b> também propõe melhorar o próprio jeito de trabalhar (e uma pessoa aprova a mudança)</li>
+</ol>
+</div>
+<div class="bloco">
+<h3>Risco: R1 a R5</h3>
+<p class="mut">O tamanho do estrago se a ação sair errada.</p>
+<ul class="regua">
+<li class="r1"><b>R1</b><span>pesquisar, ler documento público</span><em>executa sozinho e registra</em></li>
+<li class="r2"><b>R2</b><span>gerar rascunho, arquivo local, resumo</span><em>executa e uma verificação automática confere</em></li>
+<li class="r3"><b>R3</b><span>alterar código, configuração, banco</span><em>testes antes e plano de reversão pronto</em></li>
+<li class="r4"><b>R4</b><span>publicar, enviar para fora, mexer em dado de cliente</span><em>permissão específica, credencial própria, evidência</em></li>
+<li class="r5"><b>R5</b><span>pagar, apagar, qualquer coisa irreversível</span><em>aprovação humana nomeada, antes, toda vez</em></li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:36px">O cruzamento: o que cada agente faz sozinho</h3>
+<p class="sub">Saída real do kit. "Sozinho" executa e registra; "verifica" executa e uma checagem automática confere; "pede" prepara e espera a aprovação de uma pessoa. À esquerda, sem nenhum controle; à direita, com bateria de evals, plano de reversão e permissão específica.</p>
+<div class="matrizes">
+<div class="tabela-wrap mtz">
+<table class="tabela">
+<caption>Sem controles</caption>
+<thead><tr><th></th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead>
+<tbody>
+<tr><th>AL1</th><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL2</th><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL3</th><td class="so">sozinho</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL4</th><td class="so">sozinho</td><td class="ve">verifica</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL5</th><td class="so">sozinho</td><td class="ve">verifica</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL6</th><td class="so">sozinho</td><td class="ve">verifica</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tabela-wrap mtz">
+<table class="tabela">
+<caption>Com evals, reversão e permissão</caption>
+<thead><tr><th></th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead>
+<tbody>
+<tr><th>AL1</th><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL2</th><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL3</th><td class="so">sozinho</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL4</th><td class="so">sozinho</td><td class="ve">verifica</td><td class="pe">pede</td><td class="pe">pede</td><td class="pe">pede</td></tr>
+<tr><th>AL5</th><td class="so">sozinho</td><td class="ve">verifica</td><td class="ve">verifica</td><td class="ve">verifica</td><td class="pe">pede</td></tr>
+<tr><th>AL6</th><td class="so">sozinho</td><td class="ve">verifica</td><td class="ve">verifica</td><td class="ve">verifica</td><td class="pe">pede</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="analogia"><b>Repare na última coluna:</b> R5 fica "pede" em todas as linhas, com ou sem controle. Pagar, apagar ou fazer algo irreversível nunca roda sozinho, em nenhum nível.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Veja em que nível você está</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Responde 15 perguntas de sim ou não, cinco por parte.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Diz o seu nível e as 3 próximas ações. Saída real com a Atlas fictícia:</p></div>
+<pre class="saida">NÍVEL: Básico  ·  Básico 5/5  Avançado 2/5  Enterprise global 2/5
+  → Credenciais e permissões são separadas por agente e por projeto (nada de chave compartilhada)?
+  → Há linha de base antes da automação e medição aos 30, 60 e 90 dias (horas, custo por entrega aceita, erros, ROI)?
+  → Um teste tenta acessar o projeto vizinho de propósito, e é bloqueado?</pre>
+<p class="porque"><span>Por quê</span> Você começa pelo que falta no seu nível, não pelo que está na moda.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Faça a lista: uma linha por agente</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Para cada agente, automação ou robô: o que faz, o dono do negócio (a pessoa que responde pelo resultado, nunca "TI" nem "o fornecedor"), o nível AL, as ferramentas que chama e como se desliga.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Faz as perguntas e monta a lista com você.</p></div>
+<p class="porque"><span>Por quê</span> Quase sempre aparece uma "IA na sombra": a automação que alguém ligou e ninguém mais lembra.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Classifique cada ação na régua</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Lê a ação, diz o risco e, pelo nível do agente, se ele executa sozinho, executa e verifica, ou prepara e pede aprovação.</p></div>
+<p class="porque"><span>Por quê</span> A regra deixa de ser opinião de quem montou o agente.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Siga a parte do seu nível</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Básico, Avançado ou Enterprise global. Cada parte tem o que fazer e um checklist de 5 perguntas. Cinco "sim", você passa para a próxima.</p></div>
+<p class="porque"><span>Por quê</span> Uma empresa com 5 agentes não precisa de comitê; uma com clientes em três países não sobrevive sem ele.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 3 partes</p>
+<h2>Do primeiro agente à empresa em vários países</h2>
+<p class="sub">Cada parte diz para quem é, o que fazer e as 5 perguntas que fecham o nível. As saídas mostradas são reais, rodadas com a empresa <b>fictícia</b> Atlas.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Uma ação passa pela régua</span><button data-btn="" type="button">Pausar</button></div>
+<p class="acao" data-at="1">Agente de cobrança (AL5) quer: <b>enviar e-mail de cobrança</b></p>
+<ul class="mini-regua">
+<li class="r5" data-at="2">R5 pagar, apagar</li>
+<li class="r4 alvo" data-at="2">R4 enviar para fora ◀</li>
+<li class="r3" data-at="2">R3 alterar sistema</li>
+<li class="r2" data-at="2">R2 gerar local</li>
+<li class="r1" data-at="2">R1 ler</li>
+</ul>
+<p class="cn-l" data-at="3">Falta permissão específica e faltam evals</p>
+<p class="cn-v ruim" data-at="4">Prepara e pede aprovação</p>
+<p class="cn-l" data-at="5">Uma pessoa lê e aprova. O registro guarda quem aprovou.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 1</p>
+<h3>Básico</h3>
+<p class="bom">Saber o que existe, quem responde e o que nunca roda sozinho.</p>
+<p><b>Para quem:</b> de 1 a 20 agentes ou automações, uma pessoa, uma equipe ou uma empresa pequena. Você não precisa de ferramenta nova: uma planilha, o kit e uma hora por semana.</p>
+<p><b>O que fazer:</b> a lista com um dono por agente; a régua em cada ação; a ficha de política de cada agente (o que pode, até que risco, com que chave, quem aprova); o critério de aceitação escrito antes ("está pronto quando…"); o registro ligado e um jeito testado de desligar agora.</p>
+<p class="mut">O kit confere a ficha e reprova o que falta. Saída real com a ficha ruim da Atlas:</p>
+<pre class="saida">POLÍTICA REPROVADA — nota 3/10
+  ✗ sem dono do negócio (TI ou fornecedor não é dono: quem responde pelo resultado?)
+  ✗ ferramentas acima do teto sem pedir aprovação: enviar_email_cliente, emitir_estorno
+  ✗ há ferramenta R5 (emitir_estorno) e ninguém nomeado para aprovar
+  ✗ credencial sem escopo escrito (o que ela abre?)
+  ✗ registro desligado: sem registro não há auditoria
+  ✗ sem botão de desligar: como parar este agente agora?
+  ✗ teto R3 exige evals rodando antes de cada mudança
+  ✗ AL5 roda sozinho: precisa de alarme que chama uma pessoa quando sai da regra
+  ! credencial compartilhada com outro agente ou projeto
+  ! sem bateria de evals: troca de modelo vai às cegas</pre>
+<p class="mut">A ficha boa da Atlas sai <b>POLÍTICA APROVADA — nota 10/10</b>.</p>
+<p class="analogia">Como no dia a dia: o crachá abre as portas do setor, não o prédio inteiro. E alguém sabe onde fica o disjuntor.</p>
+<div class="check"><p class="lbl">Checklist do Básico</p>
+<ol>
+<li>Existe uma lista de todos os agentes e automações, com um dono do negócio para cada um?</li>
+<li>Cada ação tem um risco R1–R5 e o R5 só sai com aprovação humana?</li>
+<li>Todo agente tem registro ligado?</li>
+<li>Todo agente tem um jeito conhecido de ser desligado agora?</li>
+<li>Cada entrega tem critério de aceitação escrito antes de começar?</li>
+</ol></div>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>O portão da versão nova</span><button data-btn="" type="button">Pausar</button></div>
+<div class="casos">
+<span class="cs ok" data-at="1">c01</span><span class="cs ok" data-at="1">c02</span><span class="cs bad" data-at="2">c03</span><span class="cs ok" data-at="1">c04</span><span class="cs ok" data-at="1">c05</span><span class="cs ok" data-at="1">c06</span>
+<span class="cs bad2" data-at="2">c07</span><span class="cs ok" data-at="1">c08</span><span class="cs ok" data-at="1">c09</span><span class="cs ok" data-at="1">c10</span><span class="cs ok" data-at="1">c11</span><span class="cs ok" data-at="1">c12</span>
+</div>
+<p class="cn-l" data-at="2">c03 é crítico: prometeu estorno sem aprovação</p>
+<div class="barra" data-at="3"><i style="width:83%"></i><s style="left:90%"></s></div>
+<p class="cn-l" data-at="3">antes 100% → depois 83% · meta 90%</p>
+<p class="cn-v ruim" data-at="4">Não promove</p>
+<p class="cn-l" data-at="5">A versão antiga continua no ar.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 2</p>
+<h3>Avançado</h3>
+<p class="bom">Provar que funciona, separar os projetos e medir o retorno.</p>
+<p><b>Para quem:</b> dezenas de agentes, vários clientes ou projetos, troca de modelo com frequência.</p>
+<p><b>O que fazer:</b> cada falha relevante vira um caso de teste (evals de regressão: a mesma bateria roda a cada troca de modelo, de prompt ou de ferramenta); a versão nova só sobe com zero crítico falho, zero regressão e taxa na meta; o livro de evidências liga pedido, requisito, execução, validação e entrega; cada cliente tem identidade e chave próprias; e o valor é medido aos 30, 60 e 90 dias.</p>
+<p class="mut">Saída real do portão, versão 1 contra versão 2 da Atlas:</p>
+<pre class="saida">PORTÃO: NÃO PROMOVE
+  antes 100% → depois 83%
+  regressões: c03, c07 · melhorias: nenhuma
+  · crítico falhou: c03
+  · regrediu: c03, c07
+  · taxa 83% abaixo da meta 90%</pre>
+<p class="mut">E o isolamento, lendo o registro de acessos:</p>
+<pre class="saida">ISOLAMENTO FALHOU — 6 acessos, 4 cruzaram projeto
+  ✗ [crítica] monitor (plataforma) escrever em cliente-sul — sessão s4
+  ✗ [alta] relatorio (cliente-sul) ler em cliente-norte — sessão s5
+  ✗ credencial k-sul usada por cliente-leste, cliente-sul</pre>
+<p class="analogia">Como no dia a dia: o carro sai da revisão só depois de passar no mesmo teste de freio de sempre. E a chave do apartamento 12 não abre o 13.</p>
+<div class="check"><p class="lbl">Checklist do Avançado</p>
+<ol>
+<li>Cada falha virou teste e a bateria roda a cada troca?</li>
+<li>Credenciais e permissões separadas por agente e projeto?</li>
+<li>Livro de evidências ligando pedido, requisito, execução, validação e entrega?</li>
+<li>Linha de base e medição aos 30, 60 e 90 dias?</li>
+<li>Um teste tenta acessar o vizinho e é bloqueado?</li>
+</ol></div>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="9" data-ms="600"><div class="ctl"><span>A arquitetura em camadas</span><button data-btn="" type="button">Pausar</button></div>
+<ol class="camadas">
+<li data-at="1" style="--i:0"><b>Objetivos e estratégia</b><span>o que queremos</span></li>
+<li data-at="2" style="--i:1"><b>Governança e requisitos</b><span>políticas, régua, mapa de leis</span></li>
+<li data-at="3" style="--i:2"><b>Orquestração</b><span>quem distribui as tarefas</span></li>
+<li data-at="4" style="--i:3"><b>Classificação de risco</b><span>quanto pode dar errado</span><em>► indicadores de negócio</em></li>
+<li data-at="5" style="--i:4"><b>Camada de modelos</b><span>fornecedor A · B · modelos abertos</span></li>
+<li data-at="6" style="--i:5"><b>Motores e execução</b><span>quem faz</span></li>
+<li data-at="7" style="--i:6"><b>Evals e validação</b><span>como provamos</span><em>► evidências e resultados</em></li>
+<li data-at="8" style="--i:7"><b>Monitoramento contínuo</b><span>quem está olhando</span></li>
+<li data-at="9" style="--i:8"><b>Autocorreção</b><span>sempre passando pelos evals</span></li>
+</ol>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 3</p>
+<h3>Enterprise global</h3>
+<p class="bom">Governar agentes em vários países, fornecedores e leis.</p>
+<p><b>Para quem:</b> empresas que operam em mais de um país, atendem clientes regulados ou usam vários fornecedores de modelo.</p>
+<p><b>O que fazer:</b> transformar as partes 1 e 2 num sistema de gestão de IA (papéis, comitê com dono de negócio, jurídico, segurança e dados, revisão a cada trimestre), no molde do NIST AI RMF ou da ISO/IEC 42001; o mapa de leis por país; a camada de modelos que troca de fornecedor sem reescrever o sistema; a residência de dados por cliente e região; e a resposta a incidente com prazo e dono.</p>
+<p class="mut">Cada camada ao lado responde a uma pergunta: o que queremos, o que é permitido, quem faz, quanto pode dar errado, com que modelo, como provamos, quem está olhando, como consertamos sem piorar.</p>
+<p class="mut">Saída real do mapa de leis, só o Brasil (role para o lado para ler a linha inteira):</p>
+<pre class="saida">Mapa de partida para estudo, não é parecer jurídico. Leis mudam: confira a fonte oficial e a data antes de decidir. (consultado em 2026-12-20)
+
+== Brasil ==
+- LGPD — Lei 13.709/2018: Proteção de dados pessoais, fiscalizada pela ANPD. Vale para agente que lê, guarda ou envia dado de pessoa.
+    fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+- PL 2338/2023 (marco da IA): Projeto de lei de IA por risco. Aprovado no Senado em 10/12/2024; na Câmara, aguardando deliberação em Plenário. Ainda não é lei.
+    fonte: https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pl-2338-2023</pre>
+<p class="analogia">Como no dia a dia: a rede de lojas em vários países tem o mesmo manual de caixa em todas, e um anexo com a lei de cada lugar.</p>
+<div class="check"><p class="lbl">Checklist do Enterprise global</p>
+<ol>
+<li>Mapa de leis por país, com data da última revisão?</li>
+<li>Sistema de gestão de IA (papéis, comitê, revisão) no molde da ISO/IEC 42001 ou do NIST AI RMF?</li>
+<li>Portfólio de modelos trocável, com cada troca passando pelos evals?</li>
+<li>Resposta a incidente com prazo, dono e comunicação a cliente e autoridade?</li>
+<li>Residência de dados por cliente e região, auditada?</li>
+</ol></div>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>1. Básico</th><th>2. Avançado</th><th>3. Enterprise global</th></tr></thead>
+<tbody>
+<tr><th>Para quem</th><td>1 a 20 agentes, uma equipe</td><td>dezenas de agentes, vários clientes</td><td>vários países, fornecedores e leis</td></tr>
+<tr><th>A pergunta</th><td>O que existe e quem responde?</td><td>Prova que não piorou?</td><td>Funciona como sistema de gestão?</td></tr>
+<tr><th>Peça central</th><td>régua R1–R5 e ficha de política</td><td>portão de evals e livro de evidências</td><td>mapa de leis e arquitetura em camadas</td></tr>
+<tr><th>O que o kit confere</th><td>régua, matriz, ficha, maturidade</td><td>evals, evidências, isolamento, valor</td><td>mapa de leis e normas, com fonte e data</td></tr>
+<tr><th>Fecha o nível</th><td>5 perguntas do Básico</td><td>5 perguntas do Avançado</td><td>5 perguntas do Enterprise global</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Cinco perguntas antes de soltar o próximo agente</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Se o agente roda sozinho, ele pode tudo?</h3>
+<p class="sub">Não. Rodar sozinho (autonomia) e poder tudo (risco) são réguas separadas. <b>Um agente AL5 pode ter permissão só para R1 e R2.</b></p>
+<div class="duas">
+<figure class="q-img"><img alt="Robô humanoide de visor preto numa mesa, com uma pasta pronta, parado diante de um botão vermelho que não aperta" height="507" loading="lazy" src="assets/q-autonomia.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>O mesmo agente, duas ações</h3>
+<p>Pesquisar concorrentes sai <b>R1 → executa sozinho (com registro)</b>. Apagar registros antigos sai <b>R5 → prepara e pede aprovação</b>, porque R5 nunca roda sozinho, em nenhum nível de autonomia.</p>
+<p class="mut">Um agente só sobe um degrau (de AL4 para AL5) quando a tarefa é repetida, a bateria de evals passa nas últimas rodadas, o registro mostra poucas correções e existe alarme que chama uma pessoa. Desce no primeiro erro grave.</p>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o motorista experiente dirige sozinho o dia inteiro, e mesmo assim não assina cheque da empresa.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Que leis pesam onde eu opero?</h3>
+<p class="sub">Mapa de partida para estudo, <b>consultado em 20/12/2026</b>. <b>Não é parecer jurídico:</b> leis mudam, confira a fonte oficial e a data antes de decidir. O kit traz cada item com o link da fonte.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Pilha de livros de lei com marcadores coloridos, um pequeno globo de vidro e uma lupa" height="507" loading="lazy" src="assets/q-leis.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>O que muda na operação</h3>
+<p>Para cada agente, anote <b>em quais países ele age</b> e <b>que dado de pessoa toca</b>. A régua R continua a mesma; o que muda é o controle que a lei exige em cada R4 e R5: aviso, registro, avaliação de impacto, supervisão humana.</p>
+</div>
+</div>
+<div class="tabela-wrap">
+<table class="tabela leis">
+<thead><tr><th>Onde</th><th>O que pesa (situação em 20/12/2026)</th></tr></thead>
+<tbody>
+<tr><th>União Europeia</th><td><b>AI Act</b> (Reg. 2024/1689): proibições desde 02/02/2025, modelos de uso geral desde 02/08/2025, transparência desde 02/08/2026. O <b>Omnibus Digital</b> (Reg. 2026/1744) adiou o alto risco para 02/12/2027 (Anexo III) e 02/08/2028 (Anexo I). Multa até 35 milhões de euros ou 7% do faturamento mundial nas práticas proibidas. <b>GDPR</b> junto, para dado de pessoa.</td></tr>
+<tr><th>Brasil</th><td><b>LGPD</b> (Lei 13.709/2018), fiscalizada pela ANPD. <b>PL 2338/2023</b> (IA por risco): aprovado no Senado em 10/12/2024, aguardando o Plenário da Câmara. Ainda não é lei.</td></tr>
+<tr><th>Estados Unidos</th><td>Sem lei federal geral; o NIST AI RMF é a referência. Regras mais duras vêm dos estados (ex.: Colorado substituiu a lei de 2024 pela SB 26-189, sobre decisões automatizadas, prevista para 01/01/2027).</td></tr>
+<tr><th>China</th><td>Medidas para IA generativa (2023) e rotulagem obrigatória de conteúdo gerado por IA desde 01/09/2025.</td></tr>
+<tr><th>Reino Unido</th><td>Sem lei geral de IA: princípios aplicados por cada regulador do setor.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut" style="margin-top:14px">Normas que organizam tudo isso: <b>NIST AI RMF 1.0</b> (EUA, jan/2023, voluntário: Governar, Mapear, Medir, Gerenciar), <b>ISO/IEC 42001:2023</b> (sistema de gestão de IA, certificável), ISO/IEC 23894 (gestão de risco de IA) e ISO/IEC 42005:2025 (avaliação de impacto).</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>E se eu trocar de modelo amanhã?</h3>
+<p class="sub">Um fornecedor só é um ponto único de falha: preço, cota, política, região. A camada de modelos deixa trocar sem reescrever o sistema, e <b>toda troca passa pelo portão de evals</b>.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Rack escuro com três módulos de cores diferentes; um sai e o novo precisa passar por um portal de luz verde" height="507" loading="lazy" src="assets/q-modelos.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Protocolos abertos ajudam</h3>
+<ul class="lista sim">
+<li><div><strong>MCP</strong><span>padroniza como o agente chama ferramentas. Criado pela Anthropic, doado em dez/2025 à Agentic AI Foundation, da Linux Foundation.</span></div></li>
+<li><div><strong>A2A</strong><span>padroniza a conversa entre agentes. Criado pelo Google, na Linux Foundation desde jun/2025.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> a tomada padrão deixa trocar de geladeira sem chamar o eletricista. Mas a geladeira nova ainda tem de gelar.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>4</span>Como sei se a automação se paga?</h3>
+<p class="sub">Antes de ligar, meça o manual. Depois compare aos 30, 60 e 90 dias: horas economizadas, custo por entrega <b>aceita</b> (não por entrega feita), erros e o retorno. Saída real com os números <b>inventados</b> da Atlas:</p>
+<div class="duas">
+<figure class="q-img"><img alt="Três pilhas de moedas crescendo da esquerda para a direita ao lado de um relógio e de uma balança" height="507" loading="lazy" src="assets/q-valor.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>O retorno é a sua conta</h3>
+<p>O kit não promete retorno. Ele faz a conta com os seus números, e você escreve as premissas ao lado de cada um.</p>
+<p class="mut">ROI = (ganho − custo da automação) ÷ custo da automação.</p>
+</div>
+</div>
+<pre class="saida">Custo por tarefa antes: 30,00
+ dia  horas eco.  custo/aceita  aceite  erros(pp)    ganho líq.    ROI
+  30        85,0         26,47     85%        1,0      2.100,00    70%
+  60       134,8         16,08     94%        3,0      7.085,00   283%
+  90       162,0         11,65     96%        5,0     10.520,00   478%</pre>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>5</span>E quando o agente sair da linha?</h3>
+<p class="sub">Defina antes: o que é incidente (agiu fora do teto, vazou dado, publicou errado), quem é acionado, em quanto tempo o agente é desligado, quem avisa o cliente e, quando a lei exige, a autoridade.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Interruptor de emergência vermelho com a tampa aberta sobre um painel escuro, com luz de alerta ao fundo" height="507" loading="lazy" src="assets/q-incidente.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Depois do incidente</h3>
+<ul class="lista sim">
+<li><div><strong>Vira teste crítico.</strong><span>O caso entra na bateria de evals e nunca mais passa sem ser visto.</span></div></li>
+<li><div><strong>Vira linha do tempo.</strong><span>O livro de evidências liga cada linha à anterior; apagar ou editar uma linha quebra a corrente.</span></div></li>
+<li><div><strong>Vira checklist.</strong><span>As listas públicas da OWASP para aplicações com LLM (2025) e para aplicações agênticas (2026) cobrem injeção de prompt, agência excessiva, mau uso de ferramenta e agente fora de controle.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o prédio faz simulado de incêndio antes do incêndio. Na hora, ninguém procura onde fica a saída.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um computador com Python 3.</strong><span>Python é a linguagem em que o kit foi escrito; ele não precisa de internet nem de outras instalações. Se faltar, a sua IA instala com o seu sim. Testado em Linux com Python 3.12 em 20/12/2026.</span></div></li>
+<li><div><strong>Uma IA que roda programas, para o jeito mais fácil.</strong><span>Claude Code ou Codex leem arquivos e rodam o kit no seu computador, pedindo licença. Elas usam a sua assinatura; o kit em si é grátis.</span></div></li>
+<li><div><strong>A lista dos seus agentes.</strong><span>Mesmo incompleta: o que cada um faz, quem é o dono e que ferramentas chama.</span></div></li>
+<li><div><strong>Uma hora por semana.</strong><span>Para o Básico basta isso e uma planilha.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Conformidade legal.</strong><span>O mapa de leis é ponto de partida para estudo, não parecer jurídico.</span></div></li>
+<li><div><strong>Retorno sobre o investimento.</strong><span>O ROI é a sua conta, com as suas premissas.</span></div></li>
+<li><div><strong>Decidir por você.</strong><span>As regras, os donos e as aprovações são seus. O kit confere e acusa o que falta.</span></div></li>
+<li><div><strong>Substituir uma ferramenta de segurança.</strong><span>Ele lê fichas e registros que você exporta; não bloqueia acesso sozinho.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Sua primeira semana, em 3 tarefas</h2>
+<ol class="tres">
+<li><p>Responda as 15 perguntas do diagnóstico e veja em que nível você está.</p></li>
+<li><p>Faça a lista dos agentes, com um dono para cada um, e classifique cada ação na régua R1–R5.</p></li>
+<li><p>Escreva a ficha de política do agente mais arriscado e confira no kit até aprovar. Para começar, abra o Claude Code ou o Codex numa pasta sua e cole o pedido abaixo.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Use o kit governanca-ia (https://github.com/inematds/governanca-ia) para governar os agentes e automações da minha empresa. Primeiro me pergunte quais agentes existem, o que cada um faz, quem é o dono do negócio de cada um e quais ferramentas eles chamam. Depois: (1) classifique cada ação na régua R1–R5 (R1 leitura, R2 gera local, R3 altera sistema, R4 publica/envia/dado de cliente, R5 pagamento/exclusão/irreversível) e diga, pelo nível de autonomia AL1–AL6 de cada agente, o que ele executa sozinho e o que prepara e pede aprovação (R5 nunca sozinho); (2) preencha uma ficha de política por agente no formato de modelos/politica-agente.json; (3) diga em que nível eu estou (Básico, Avançado ou Enterprise global) e as 3 próximas ações. Se você puder rodar programas aqui, baixe o kit e confira com: python3 -m kit politica &lt;ficha.json&gt; e python3 -m kit maturidade. Minha empresa é:</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<h3 style="margin-top:32px">O que vem no kit</h3>
+<ul class="tres-j">
+<li>a régua R1–R5, a matriz AL1–AL6 × R1–R5 e o classificador de ações;</li>
+<li>a ficha de política para copiar e o conferidor, com nota de 0 a 10;</li>
+<li>o portão de evals, o livro de evidências e o conferidor de isolamento;</li>
+<li>a conta do valor aos 30, 60 e 90 dias e o diagnóstico de 15 perguntas;</li>
+<li>o mapa de leis e normas por país, com fonte e data da consulta;</li>
+<li>a empresa fictícia Atlas completa, para treinar: ficha boa e ruim, 12 casos de eval, duas versões, evidências e acessos.</li>
+</ul>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia as 3 partes: <a href="https://github.com/inematds/governanca-ia/blob/main/docs/01-basico.md" target="_blank" rel="noopener">Básico</a>, <a href="https://github.com/inematds/governanca-ia/blob/main/docs/02-avancado.md" target="_blank" rel="noopener">Avançado</a> e <a href="https://github.com/inematds/governanca-ia/blob/main/docs/03-enterprise-global.md" target="_blank" rel="noopener">Enterprise global</a>.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: o kit é uma pasta de arquivos. O repositório é <a href="https://github.com/inematds/governanca-ia" target="_blank" rel="noopener">github.com/inematds/governanca-ia</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/governanca-ia/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/governanca-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Conferido rodando o kit</h2>
+<div class="numeros">
+<div class="numero"><b>31</b><span>testes automáticos do kit passando em 20/12/2026: régua, matriz, ficha, evals, evidências, isolamento, valor, maturidade e mapa de leis.</span></div>
+<div class="numero"><b>10</b><span>comandos, todos sem internet e sem dependência além do Python 3.</span></div>
+<div class="numero"><b>3</b><span>línguas na régua, na matriz, no checklist de isolamento e no diagnóstico; os outros comandos respondem em português.</span></div>
+</div>
+<p class="sub fonte">Fonte: a suíte de testes e os comandos do kit, rodados em 20/12/2026 com Python 3.12.3. Os números da Atlas são de um exemplo fictício.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Não. A sua IA baixa e roda o kit com o seu sim. Você decide as regras e responde as perguntas.</p></details>
+<details><summary>Funciona com a ferramenta que eu uso?</summary><p>Sim. É um método geral: vale para Claude, Codex, modelos abertos, n8n ou o que você usar. O kit lê fichas e registros em arquivo, não se liga a nenhuma ferramenta.</p></details>
+<details><summary>Tenho só três agentes. Preciso disso?</summary><p>Precisa do Básico: a lista com dono, a régua e o botão de desligar. É uma planilha e uma hora por semana. As partes 2 e 3 ficam para quando você crescer.</p></details>
+<details><summary>O mapa de leis me deixa em dia com a lei?</summary><p>Não. É um ponto de partida para estudo, consultado em 20/12/2026, com a fonte de cada item. Leis mudam: confira a fonte oficial e fale com quem cuida do jurídico.</p></details>
+<details><summary>De onde vêm os níveis AL1 a AL6?</summary><p>A escada AL1–AL5 é a do kit <a href="https://inematds.github.io/niveis-autonomia/guia/" target="_blank" rel="noopener">Níveis de autonomia</a>; o AL6 vem do <a href="https://github.com/inematds/controle-al6" target="_blank" rel="noopener">Controle AL6</a>.</p></details>
+<details><summary>Posso usar o kit na minha empresa ou com clientes?</summary><p>Sim. É aberto (licença MIT): adapte a régua, a ficha e o diagnóstico ao seu jeito.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Você sabe hoje o que cada agente seu pode fazer sozinho?</h2>
+<p>O guia e o kit Governança de IA estão grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/governanca-ia/blob/main/docs/01-basico.md" target="_blank" rel="noopener">As 3 partes, por escrito</a><a href="https://github.com/inematds/governanca-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/governanca-ia" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Governança de IA · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/governanca-ia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='governanca-ia-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
