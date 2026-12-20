@@ -18,7 +18,7 @@ sozinho o que alguém decidiu, e prova o que fez. É um método geral, para qual
   PL 2338, EUA, China, Reino Unido), riscos de agentes (OWASP), portfólio de modelos trocável, residência de dados e
   resposta a incidente.
 
-O kit é Python 3, sem dependências e sem internet. O guia vem em português, inglês e espanhol. No kit, a régua, a matriz, o
+O kit é Python 3, sem dependências e sem internet. O guia vem em português, inglês e espanhol. No kit, a régua, a classificação de risco, a matriz, o
 checklist de isolamento e o diagnóstico de maturidade também saem em inglês e espanhol; os outros comandos respondem em
 português.
 

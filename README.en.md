@@ -12,7 +12,7 @@ Today, your agent can send, publish, pay, or delete without anyone having made t
 - **Advanced:** regression evals (each failure becomes a test, and a new version is promoted only if it introduces no regressions), an evidence ledger, isolation across projects and customers, and value measured at 30, 60, and 90 days.
 - **Global enterprise:** an AI management system (NIST AI RMF, ISO/IEC 42001), a map of laws by country (AI Act, LGPD, PL 2338, US, China, UK), agent risks (OWASP), a portfolio of interchangeable models, data residency, and incident response.
 
-The kit runs on Python 3 with no dependencies or internet access. The guide is available in Portuguese, English, and Spanish. The kit can also display the risk scale, matrix, isolation checklist, and maturity assessment in English and Spanish. The other commands respond in Portuguese.
+The kit runs on Python 3 with no dependencies or internet access. The guide is available in Portuguese, English, and Spanish. The kit can also display the risk scale, risk classification, matrix, isolation checklist, and maturity assessment in English and Spanish. The other commands respond in Portuguese.
 
 ## 📖 User guide
 

@@ -20,7 +20,7 @@ y herramienta (Claude, Codex, modelos abiertos, n8n o la que uses), dividido en 
   residencia de datos y respuesta a incidentes.
 
 El kit está escrito en Python 3 y funciona sin dependencias ni conexión a internet. La guía está disponible en
-portugués, inglés y español. En el kit, la escala, la matriz, la lista de verificación de aislamiento y el diagnóstico
+portugués, inglés y español. En el kit, la escala, la clasificación de riesgo, la matriz, la lista de verificación de aislamiento y el diagnóstico
 de madurez también están disponibles en inglés y español. Los demás comandos responden en portugués.
 
 ## 📖 Guía de uso
