@@ -23,7 +23,7 @@ Build from scratch: [PT](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.e
 ## Prompt to paste into your AI
 
 ```text
-Use the governanca-ia kit (https://github.com/inematds/governanca-ia) to govern my company's agents and automations. First, ask me which agents we have, what each one does, who owns it on the business side, and which tools it calls. Then: (1) classify each action on the R1–R5 scale (R1 reading, R2 generating locally, R3 changing a system, R4 publishing/sending/handling customer data, R5 payments/deletion/irreversible actions) and use each agent's AL1–AL6 autonomy level to tell me what it can do on its own and what it must prepare and request approval for (R5 always requires approval); (2) fill out one policy form per agent using the format in modelos/politica-agente.json; (3) tell me my current level (Basic, Advanced, or Global enterprise) and the next 3 actions. If you can run programs here, download the kit and check with: python3 -m kit politica <ficha.json> and python3 -m kit maturidade. My company is:
+Use the governanca-ia kit (https://github.com/inematds/governanca-ia) to govern my company's agents and automations. First, ask me which agents we have, what each one does, who owns it on the business side, and which tools it calls. Then: (1) classify each action on the R1–R5 scale (R1 reading, R2 generating locally, R3 changing a system, R4 publishing/sending/handling customer data, R5 payments/deletion/irreversible actions) and use each agent's AL1–AL6 autonomy level to tell me what it can do on its own and what it must prepare and request approval for (R5 always requires approval); (2) fill out one policy form per agent using the format in modelos/politica-agente.json; (3) tell me my current level (Basic, Advanced, or Global enterprise) and the next 3 actions. If you can run programs here, download the kit and check with: python3 -m kit politica <form.json> and python3 -m kit maturidade. My company is:
 ```
 
 ## The 3 parts
@@ -51,13 +51,13 @@ An AL5 agent can run autonomously and still be authorized only for R1 and R2. Au
 | command | what it does |
 |---|---|
 | `regua` | displays the R1–R5 scale and the control for each risk level. Supports `--lingua en/es` |
-| `risco "<ação>" [--al N]` | classifies the action and tells you whether the agent can run it, run and verify it, or prepare it and ask for approval |
+| `risco "<action>" [--al N]` | classifies the action and tells you whether the agent can run it, run and verify it, or prepare it and ask for approval |
 | `matriz` | displays the AL1–AL6 × R1–R5 table. Use `--tem-evals --tem-reversao --permissao` to see what each control allows |
-| `politica <ficha.json>` | checks an agent's policy form, scores it from 0–10, and lists what's missing |
+| `politica <form.json>` | checks an agent's policy form, scores it from 0–10, and lists what's missing |
 | `evals rodar` / `evals portao` | runs the eval suite and decides whether the new version can be promoted (zero critical failures, zero regressions, and the target met) |
 | `evidencias add` / `conferir` | maintains a hash-chained evidence ledger and flags unvalidated deliverables and tampered entries |
 | `isolamento` | flags unauthorized access across projects and shared credentials. Supports `--checklist` |
-| `valor <arquivo.json>` | compares the baseline with results at 30/60/90 days for hours saved, cost per accepted deliverable, errors, and ROI |
+| `valor <file.json>` | compares the baseline with results at 30/60/90 days for hours saved, cost per accepted deliverable, errors, and ROI |
 | `maturidade` | asks 15 questions to identify your level (Basic, Advanced, Global enterprise) and your next 3 actions |
 | `jurisdicao --paises UE,BR,EUA` | maps laws and standards by country, with sources and the date checked. Supports `--normas` |
 
@@ -71,13 +71,13 @@ An AL5 agent can run autonomously and still be authorized only for R1 and R2. Au
 | 2 | Run the tests | `python3 -m unittest discover -s tests -t .` → `Ran 31 tests … OK` | ⚙️ |
 | 3 | Assess your current level | `python3 -m kit maturidade` (15 yes/no questions) | 🧠 + ⚙️ |
 | 4 | Build the inventory | one row per agent with what it does, its business owner, its AL, and its tools | 🧠 or 🤖 |
-| 5 | Classify the actions | `python3 -m kit risco "<ação>" --al <N>` for each tool | ⚙️ |
-| 6 | Complete the policy form | copy `modelos/politica-agente.json`, fill it out, and run `python3 -m kit politica <ficha>` until it passes | 🧠 + ⚙️ |
+| 5 | Classify the actions | `python3 -m kit risco "<action>" --al <N>` for each tool | ⚙️ |
+| 6 | Complete the policy form | copy `modelos/politica-agente.json`, fill it out, and run `python3 -m kit politica <form>` until it passes | 🧠 + ⚙️ |
 | 7 | Build the eval suite | turn each failure into a case in `casos.json` and run `python3 -m kit evals portao` with every change | 🧠 + ⚙️ |
 | 8 | Keep an evidence ledger | run `python3 -m kit evidencias add …` at each step and `conferir` before delivery | ⚙️ |
 | 9 | Check isolation | export the access log and run `python3 -m kit isolamento --registro …` | ⚙️ |
 | 10 | Measure value | establish a baseline first and run `python3 -m kit valor` at 30, 60, and 90 days | 🧠 + ⚙️ |
-| 11 | Map applicable laws (enterprise) | run `python3 -m kit jurisdicao --paises <onde você opera> --normas` and check the sources | 🧠 |
+| 11 | Map applicable laws (enterprise) | run `python3 -m kit jurisdicao --paises <countries you operate in> --normas` and check the sources | 🧠 |
 | 12 | Review | each quarter, review the inventory, risk scale, evals, and metrics, then run `maturidade` again | 🧠 |
 
 ## Contents

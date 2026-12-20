@@ -61,13 +61,13 @@ tu intervención. El riesgo indica qué tan graves pueden ser las consecuencias 
 | comando | qué hace |
 |---|---|
 | `regua` | muestra la escala R1–R5 con el control de cada riesgo (`--lingua en/es`) |
-| `risco "<ação>" [--al N]` | clasifica la acción e indica si el agente la ejecuta, la ejecuta y verifica, o la prepara y solicita aprobación |
+| `risco "<acción>" [--al N]` | clasifica la acción e indica si el agente la ejecuta, la ejecuta y verifica, o la prepara y solicita aprobación |
 | `matriz` | muestra la tabla AL1–AL6 × R1–R5. Las opciones `--tem-evals --tem-reversao --permissao` muestran qué permite cada control |
 | `politica <ficha.json>` | revisa la ficha de política de un agente, le asigna una calificación de 0–10 e indica qué falta |
 | `evals rodar` / `evals portao` | ejecuta la batería de pruebas y decide si la nueva versión se puede promover (cero fallas críticas, cero regresiones y cumplimiento de la meta) |
 | `evidencias add` / `conferir` | mantiene un registro de evidencias con una cadena de hashes y detecta entregas sin validar y líneas alteradas |
 | `isolamento` | detecta accesos entre proyectos sin permiso y credenciales compartidas (`--checklist`) |
-| `valor <arquivo.json>` | compara la línea de base con los resultados a los 30/60/90 días en horas ahorradas, costo por entrega aceptada, errores y ROI |
+| `valor <archivo.json>` | compara la línea de base con los resultados a los 30/60/90 días en horas ahorradas, costo por entrega aceptada, errores y ROI |
 | `maturidade` | hace 15 preguntas para determinar en qué nivel estás (Básico, Avanzado, Enterprise global) e indicar las 3 próximas acciones |
 | `jurisdicao --paises UE,BR,EUA` | muestra un mapa de leyes y normas por país con la fuente y la fecha de consulta (`--normas`) |
 
@@ -81,13 +81,13 @@ tu intervención. El riesgo indica qué tan graves pueden ser las consecuencias 
 | 2 | Ejecutar las pruebas | `python3 -m unittest discover -s tests -t .` → `Ran 31 tests … OK` | ⚙️ |
 | 3 | Identificar tu nivel | `python3 -m kit maturidade` (15 preguntas de sí o no) | 🧠 + ⚙️ |
 | 4 | Hacer el inventario | una línea por agente con su función, responsable de negocio, AL y herramientas | 🧠 o 🤖 |
-| 5 | Clasificar las acciones | `python3 -m kit risco "<ação>" --al <N>` para cada herramienta | ⚙️ |
+| 5 | Clasificar las acciones | `python3 -m kit risco "<acción>" --al <N>` para cada herramienta | ⚙️ |
 | 6 | Completar la ficha de política | copiar `modelos/politica-agente.json`, completar la ficha y ejecutar `python3 -m kit politica <ficha>` hasta que se apruebe | 🧠 + ⚙️ |
 | 7 | Ejecutar la batería de evaluaciones | convertir cada falla en un caso en `casos.json` y ejecutar `python3 -m kit evals portao` con cada cambio | 🧠 + ⚙️ |
 | 8 | Registrar evidencias | ejecutar `python3 -m kit evidencias add …` en cada etapa y `conferir` antes de entregar | ⚙️ |
 | 9 | Verificar el aislamiento | exportar el registro de accesos y ejecutar `python3 -m kit isolamento --registro …` | ⚙️ |
 | 10 | Medir el valor | establecer primero la línea de base y ejecutar `python3 -m kit valor` a los 30, 60 y 90 días | 🧠 + ⚙️ |
-| 11 | Consultar el mapa de leyes (enterprise) | ejecutar `python3 -m kit jurisdicao --paises <onde você opera> --normas` y verificar las fuentes | 🧠 |
+| 11 | Consultar el mapa de leyes (enterprise) | ejecutar `python3 -m kit jurisdicao --paises <países donde operas> --normas` y verificar las fuentes | 🧠 |
 | 12 | Revisar | cada trimestre, revisar el inventario, la escala, las evaluaciones y los indicadores, y volver a ejecutar `maturidade` | 🧠 |
 
 ## Contenido

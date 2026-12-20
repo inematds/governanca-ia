@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Governance — your agent acts on its own only when someone has allowed it</title>
-<meta name="description" content="A free kit to manage AI agents and automations at 3 levels (Basic, Advanced, Global Enterprise). Use the R1–R5 risk scale to decide what can run on its own, what needs approval, and how to show the rules were followed.">
+<meta name="description" content="A free kit to manage AI agents and automations at 3 levels (Basic, Advanced, Global enterprise). Use the R1–R5 risk scale to decide what can run on its own, what needs approval, and how to show the rules were followed.">
 <meta property="og:title" content="Your agent can make payments and delete things without anyone deciding whether it should.">
 <meta property="og:description" content="Get an R1–R5 risk scale, a policy sheet, evaluations, isolation, and a guide to laws across 3 levels. Free at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/governanca-ia/guia/assets/banner-en.jpg">
@@ -344,7 +344,7 @@
 <span class="marcao"><span class="nm">AI Governance</span> <span class="esp">the kit for managing agents and automations at 3 levels</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Your agent can pay.</span> <span class="l">No one decided that.</span> <span class="l">R1–R5 sets the rules.</span></span>
 </h1>
-<p class="lead">Right now, your agent can send, publish, pay, or delete without anyone approving those actions. With this kit, it can act on its own only when someone has approved the action, and it can prove what it did. The risk scale goes from R1 (read only) to R5 (pay or delete). R5 always requires approval. I’ll show you how it works at three levels: Basic, Advanced, and Global Enterprise.</p>
+<p class="lead">Right now, your agent can send, publish, pay, or delete without anyone approving those actions. With this kit, it can act on its own only when someone has approved the action, and it can prove what it did. The risk scale goes from R1 (read only) to R5 (pay or delete). R5 always requires approval. I’ll show you how it works at three levels: Basic, Advanced, and Global enterprise.</p>
 </div>
 <figure class="f2"><img alt="Banner: Set rules for your agents. Your agent acts on its own only when someone has approved the action, and it can prove what it did." height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -396,7 +396,7 @@
 <article class="pub"><img alt="Dark glass globe on an empty conference table, with lines of light connecting continents" class="quem-img" height="507" loading="lazy" src="../assets/quem-enterprise.jpg" width="760"/>
 <h3>Your company operates in multiple countries</h3>
 <p>You serve clients in regulated industries, use more than one model provider, and have to follow different laws. You want one system to manage it all.</p>
-<p class="usa"><b>Use:</b> Part 3 — Global Enterprise</p></article>
+<p class="usa"><b>Use:</b> Part 3 — Global enterprise</p></article>
 </div>
 </div></section>
 
@@ -432,19 +432,19 @@
 </div>
 </div>
 <h3 style="margin-top:36px">What each agent can do on its own</h3>
-<p class="sub">These tables show actual results from the kit. With “acts,” the agent acts on its own and logs what it did. With “checks,” the agent acts and an automated check verifies the result. With “asks,” the agent prepares the action and waits for a person to approve it. The table on the left shows what happens without controls. The one on the right adds evals, a rollback plan, and specific permission. Evals are a fixed set of tests that run every time you switch models and block versions that perform worse.</p>
+<p class="sub">These tables show actual results from the kit. With “alone,” the agent acts on its own and logs what it did. With “verify,” the agent acts and an automated check verifies the result. With “ask,” the agent prepares the action and waits for a person to approve it. The table on the left shows what happens without controls. The one on the right adds evals, a rollback plan, and specific permission. Evals are a fixed set of tests that run every time you switch models and block versions that perform worse.</p>
 <div class="matrizes">
 <div class="tabela-wrap mtz">
 <table class="tabela">
 <caption>Without controls</caption>
 <thead><tr><th></th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead>
 <tbody>
-<tr><th>AL1</th><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL2</th><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL3</th><td class="so">acts</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL4</th><td class="so">acts</td><td class="ve">checks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL5</th><td class="so">acts</td><td class="ve">checks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL6</th><td class="so">acts</td><td class="ve">checks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
+<tr><th>AL1</th><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL2</th><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL3</th><td class="so">alone</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL4</th><td class="so">alone</td><td class="ve">verify</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL5</th><td class="so">alone</td><td class="ve">verify</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL6</th><td class="so">alone</td><td class="ve">verify</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
 </tbody>
 </table>
 </div>
@@ -453,12 +453,12 @@
 <caption>With evals, a rollback plan, and specific permission</caption>
 <thead><tr><th></th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead>
 <tbody>
-<tr><th>AL1</th><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL2</th><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL3</th><td class="so">acts</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL4</th><td class="so">acts</td><td class="ve">checks</td><td class="pe">asks</td><td class="pe">asks</td><td class="pe">asks</td></tr>
-<tr><th>AL5</th><td class="so">acts</td><td class="ve">checks</td><td class="ve">checks</td><td class="ve">checks</td><td class="pe">asks</td></tr>
-<tr><th>AL6</th><td class="so">acts</td><td class="ve">checks</td><td class="ve">checks</td><td class="ve">checks</td><td class="pe">asks</td></tr>
+<tr><th>AL1</th><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL2</th><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL3</th><td class="so">alone</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL4</th><td class="so">alone</td><td class="ve">verify</td><td class="pe">ask</td><td class="pe">ask</td><td class="pe">ask</td></tr>
+<tr><th>AL5</th><td class="so">alone</td><td class="ve">verify</td><td class="ve">verify</td><td class="ve">verify</td><td class="pe">ask</td></tr>
+<tr><th>AL6</th><td class="so">alone</td><td class="ve">verify</td><td class="ve">verify</td><td class="ve">verify</td><td class="pe">ask</td></tr>
 </tbody>
 </table>
 </div>
@@ -469,10 +469,10 @@
 <header><span class="n">1</span><h3>Find your level</h3></header>
 <div class="quem"><span class="tag">You</span><p>Answer 15 yes-or-no questions, five per section.</p></div>
 <div class="quem"><span class="tag prog">The program</span><p>It tells you your level and gives you 3 next steps. Here’s what it returned for Atlas, a fictional company.</p></div>
-<pre class="saida">LEVEL: Basic  ·  Basic 5/5  Advanced 2/5  Global Enterprise 2/5
-  → Does each agent and each project have its own credentials and permissions, without shared keys?
-  → Do you measure hours, cost per accepted deliverable, errors, and return on investment before automation and again at 30, 60, and 90 days?
-  → Do you have a test that deliberately tries to access another project and checks that access is blocked?</pre>
+<pre class="saida">NÍVEL: Basic  ·  Basic 5/5  Advanced 2/5  Global enterprise 2/5
+  → Are credentials and permissions separated per agent and per project (no shared keys)?
+  → Is there a baseline before automating and measurement at 30, 60 and 90 days (hours, cost per accepted delivery, errors, ROI)?
+  → Does a test deliberately try to reach the neighbouring project, and get blocked?</pre>
 <p class="porque"><span>Why</span> You start with what’s missing at your level, so you can focus on what you need now.</p>
 </article>
 <article class="passo">
@@ -488,7 +488,7 @@
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>Follow the section for your level</h3></header>
-<div class="quem"><span class="tag">You</span><p>Start with Basic, Advanced, or Global Enterprise. Each section tells you what to do and gives you a checklist with 5 questions. Once you have five “yes” answers, move on to the next section.</p></div>
+<div class="quem"><span class="tag">You</span><p>Start with Basic, Advanced, or Global enterprise. Each section tells you what to do and gives you a checklist with 5 questions. Once you have five “yes” answers, move on to the next section.</p></div>
 <p class="porque"><span>Why</span> A company with 5 agents can get by without a committee. A company with customers in three countries needs one.</p>
 </article>
 </div>
@@ -519,18 +519,18 @@
 <p class="bom">Know what you have, who is accountable, and what always needs human approval.</p>
 <p><b>Who it is for:</b> One person, one team, or a small company with 1 to 20 agents or automations. All you need is a spreadsheet, the kit, and an hour a week.</p>
 <p><b>What to do:</b> List your agents and assign an owner to each one. Rate every action on the risk scale. Create a policy form for each agent that says what it can do, what its risk limit is, which key it uses, and who approves its actions. Write acceptance criteria up front ("it's ready when…"). Turn on logging and test how to shut the agent down immediately.</p>
-<p class="mut">The kit checks the policy form and rejects it if anything is missing. Here's what it returned for Atlas's incomplete form:</p>
-<pre class="saida">POLICY REJECTED — score 3/10
-  ✗ no business owner (IT or the vendor doesn't count: who is accountable for the outcome?)
-  ✗ tools above the risk limit can run without approval: enviar_email_cliente, emitir_estorno
-  ✗ an R5 tool (emitir_estorno) has no designated approver
-  ✗ credential scope is undocumented (what can it access?)
-  ✗ logging is off: without logs, you can't audit the agent
-  ✗ no shutdown button: how do you stop this agent now?
-  ✗ an R3 risk limit requires evals before every change
-  ✗ AL5 runs on its own: it needs an alert that notifies someone if it breaks a rule
-  ! credential shared with another agent or project
-  ! no eval suite: there's no way to tell how a model change will affect performance</pre>
+<p class="mut">The kit checks the policy form and rejects it if anything is missing. Here's what it returned for Atlas's incomplete form (the kit prints this output in Portuguese):</p>
+<pre class="saida">POLÍTICA REPROVADA — nota 3/10
+  ✗ sem dono do negócio (TI ou fornecedor não é dono: quem responde pelo resultado?)
+  ✗ ferramentas acima do teto sem pedir aprovação: enviar_email_cliente, emitir_estorno
+  ✗ há ferramenta R5 (emitir_estorno) e ninguém nomeado para aprovar
+  ✗ credencial sem escopo escrito (o que ela abre?)
+  ✗ registro desligado: sem registro não há auditoria
+  ✗ sem botão de desligar: como parar este agente agora?
+  ✗ teto R3 exige evals rodando antes de cada mudança
+  ✗ AL5 roda sozinho: precisa de alarme que chama uma pessoa quando sai da regra
+  ! credencial compartilhada com outro agente ou projeto
+  ! sem bateria de evals: troca de modelo vai às cegas</pre>
 <p class="mut">Atlas's complete form returns <b>POLICY APPROVED — score 10/10</b>.</p>
 <p class="analogia">Like in everyday life: your badge opens the doors to your department, while the rest of the building stays locked. And someone knows where the circuit breaker is.</p>
 <div class="check"><p class="lbl">Basic checklist</p>
@@ -561,18 +561,18 @@
 <p class="bom">Prove it works, keep projects separate, and measure the return.</p>
 <p><b>Who it is for:</b> Teams with dozens of agents, several clients or projects, and frequent model changes.</p>
 <p><b>What to do:</b> Turn each significant failure into a test case. Run the same suite of regression evals every time you change a model, prompt, or tool. Release the new version only if all critical tests pass, nothing gets worse, and the pass rate meets the target. Use the evidence log to link the prompt, requirement, execution, validation, and delivery. Give each client its own identity and key. Measure the value at 30, 60, and 90 days.</p>
-<p class="mut">Actual release gate results for Atlas version 1 versus version 2:</p>
-<pre class="saida">RELEASE GATE: RELEASE BLOCKED
-  before 100% → after 83%
-  regressions: c03, c07 · improvements: none
-  · critical test failed: c03
-  · regressed: c03, c07
-  · pass rate of 83% is below the 90% target</pre>
-<p class="mut">The isolation check reads the access log. Of the 4 attempts to access another project, 2 were authorized. The check flagged these issues:</p>
-<pre class="saida">ISOLATION FAILED — 6 access attempts, 4 crossed project boundaries
-  ✗ [critical] monitor (platform) wrote to cliente-sul — session s4
-  ✗ [high] relatorio (cliente-sul) read from cliente-norte — session s5
-  ✗ credential k-sul used by cliente-leste, cliente-sul</pre>
+<p class="mut">Actual release gate results for Atlas version 1 versus version 2 (the kit prints this output in Portuguese):</p>
+<pre class="saida">PORTÃO: NÃO PROMOVE
+  antes 100% → depois 83%
+  regressões: c03, c07 · melhorias: nenhuma
+  · crítico falhou: c03
+  · regrediu: c03, c07
+  · taxa 83% abaixo da meta 90%</pre>
+<p class="mut">The isolation check reads the access log. Of the 4 attempts to access another project, 2 were authorized. The check flagged these issues (the kit prints this output in Portuguese):</p>
+<pre class="saida">ISOLAMENTO FALHOU — 6 acessos, 4 cruzaram projeto
+  ✗ [crítica] monitor (plataforma) escrever em cliente-sul — sessão s4
+  ✗ [alta] relatorio (cliente-sul) ler em cliente-norte — sessão s5
+  ✗ credencial k-sul usada por cliente-leste, cliente-sul</pre>
 <p class="analogia">Like in everyday life: your car leaves the shop only after it passes the usual brake test. And the key to apartment 12 won't open apartment 13.</p>
 <div class="check"><p class="lbl">Advanced checklist</p>
 <ol>
@@ -600,21 +600,21 @@
 </div>
 <div class="jl-txt">
 <p class="num">Part 3</p>
-<h3>Global Enterprise</h3>
+<h3>Global enterprise</h3>
 <p class="bom">Govern agents across countries, providers, and legal systems.</p>
 <p><b>Who it is for:</b> Companies that operate in more than one country, serve clients in regulated industries, or use several model providers.</p>
 <p><b>What to do:</b> Turn parts 1 and 2 into an AI management system. Define roles, set up a committee with a business owner and representatives from legal, security, and data, and review the system every quarter. Follow the NIST AI RMF or ISO/IEC 42001 for guidance on managing AI. ISO/IEC 42001 also offers a path to certification. Create a legal map by country. Set up a model layer so you can switch providers without rewriting the system. Define data residency by client and region. This means deciding where data is stored and processed, since local laws apply there. For example, store a European client's data on a server in the European Union if the contract or law requires it. Set deadlines for incident response and name an owner.</p>
 <p class="mut">The layers answer these questions: What do we want? What's allowed? Who does the work? How bad could it get? Which model do we use? How do we prove it works? Who's watching? How do we fix problems without making things worse?</p>
-<p class="mut">Actual legal map output for Brazil (scroll sideways to read the full line):</p>
-<pre class="saida">Starting point for research. For legal advice, consult a lawyer. Laws change, so check the official source and its date before making a decision. (checked on December 20, 2026)
+<p class="mut">Actual legal map output for Brazil (scroll sideways to read the full line) (the kit prints this output in Portuguese):</p>
+<pre class="saida">Mapa de partida para estudo, não é parecer jurídico. Leis mudam: confira a fonte oficial e a data antes de decidir. (consultado em 2026-12-20)
 
-== Brazil ==
-- LGPD — Law 13.709/2018: Protects personal data and is enforced by the ANPD. It applies to any agent that reads, stores, or sends personal data.
-    source: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
-- PL 2338/2023 (AI framework): A bill that would regulate AI based on risk. The Senate approved it on December 10, 2024. It's awaiting consideration by the full Chamber of Deputies. It's still a bill.
-    source: https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pl-2338-2023</pre>
+== Brasil ==
+- LGPD — Lei 13.709/2018: Proteção de dados pessoais, fiscalizada pela ANPD. Vale para agente que lê, guarda ou envia dado de pessoa.
+    fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+- PL 2338/2023 (marco da IA): Projeto de lei de IA por risco. Aprovado no Senado em 10/12/2024; na Câmara, aguardando deliberação em Plenário. Ainda não é lei.
+    fonte: https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pl-2338-2023</pre>
 <p class="analogia">Like in everyday life: a retail chain uses the same checkout manual in every country, with an appendix for each country's laws.</p>
-<div class="check"><p class="lbl">Global Enterprise checklist</p>
+<div class="check"><p class="lbl">Global enterprise checklist</p>
 <ol>
 <li>Do you have a legal map by country that shows when it was last reviewed?</li>
 <li>Does your AI management system follow ISO/IEC 42001 or the NIST AI RMF, with defined roles, a committee, and regular reviews?</li>
@@ -627,13 +627,13 @@
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>1. Basic</th><th>2. Advanced</th><th>3. Global Enterprise</th></tr></thead>
+<thead><tr><th></th><th>1. Basic</th><th>2. Advanced</th><th>3. Global enterprise</th></tr></thead>
 <tbody>
 <tr><th>Who it is for</th><td>1 to 20 agents, one team</td><td>dozens of agents, several clients</td><td>multiple countries, providers, and legal systems</td></tr>
 <tr><th>The question</th><td>What do we have, and who's accountable?</td><td>Can we prove it still works as well as before?</td><td>Does it work as a management system?</td></tr>
 <tr><th>Core tools</th><td>R1–R5 risk scale and policy form</td><td>release gate and evidence log</td><td>legal map and layered architecture</td></tr>
 <tr><th>What the kit checks</th><td>risk scale, matrix, policy form, maturity</td><td>evals, evidence, isolation, value</td><td>legal map and standards, with sources and dates</td></tr>
-<tr><th>To complete the level</th><td>5 Basic questions</td><td>5 Advanced questions</td><td>5 Global Enterprise questions</td></tr>
+<tr><th>To complete the level</th><td>5 Basic questions</td><td>5 Advanced questions</td><td>5 Global enterprise questions</td></tr>
 </tbody>
 </table>
 </div>
@@ -701,15 +701,15 @@
 <figure class="q-img"><img alt="Three stacks of coins getting taller from left to right next to a clock and a balance scale" height="507" loading="lazy" src="../assets/q-valor.jpg" width="760"/></figure>
 <div class="bloco">
 <h3>Calculate your return</h3>
-<p>The kit calculates the return using your numbers. Write down the assumptions behind each one.</p>
-<p class="mut">ROI = (gain − automation cost) ÷ automation cost.</p>
+<p>The kit doesn't promise a return: it calculates it using your numbers. Write down the assumptions behind each one.</p>
+<p class="mut">ROI = (gain − automation cost) ÷ automation cost. (the kit prints this output in Portuguese)</p>
 </div>
 </div>
-<pre class="saida">Cost per task before automation: 30.00
- day  hours saved  cost/accepted  acceptance  errors (pp)  net gain    ROI
-  30         85.0          26.47         85%          1.0  2,100.00    70%
-  60        134.8          16.08         94%          3.0  7,085.00   283%
-  90        162.0          11.65         96%          5.0 10,520.00   478%</pre>
+<pre class="saida">Custo por tarefa antes: 30,00
+ dia  horas eco.  custo/aceita  aceite  erros(pp)    ganho líq.    ROI
+  30        85,0         26,47     85%        1,0      2.100,00    70%
+  60       134,8         16,08     94%        3,0      7.085,00   283%
+  90       162,0         11,65     96%        5,0     10.520,00   478%</pre>
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>5</span>What if the agent goes off track?</h3>
@@ -768,7 +768,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Use the governanca-ia kit (https://github.com/inematds/governanca-ia) to set rules for my company's agents and automations. First, ask me which agents we have, what each one does, who owns it on the business side, and which tools it uses. Then (1) rate each action on the R1–R5 scale (R1 reads data, R2 creates output locally, R3 changes a system, R4 publishes, sends, or handles customer data, and R5 makes payments, deletes data, or takes other irreversible actions). Use each agent's AL1–AL6 autonomy level to say what it can do on its own and what it must prepare and submit for approval. R5 actions always require approval. (2) Fill out a policy form for each agent using the format in modelos/politica-agente.json. (3) Tell me my current level (Basic, Advanced, or Global Enterprise) and give me 3 next steps. If you can run programs here, download the kit and run these checks: python3 -m kit politica &lt;ficha.json&gt; and python3 -m kit maturidade. My company is:</pre>
+<pre id="pedidoTxt">Use the governanca-ia kit (https://github.com/inematds/governanca-ia) to set rules for my company's agents and automations. First, ask me which agents we have, what each one does, who owns it on the business side, and which tools it uses. Then (1) rate each action on the R1–R5 scale (R1 reads data, R2 creates output locally, R3 changes a system, R4 publishes, sends, or handles customer data, and R5 makes payments, deletes data, or takes other irreversible actions). Use each agent's AL1–AL6 autonomy level to say what it can do on its own and what it must prepare and submit for approval. R5 actions always require approval. (2) Fill out a policy form for each agent using the format in modelos/politica-agente.json. (3) Tell me my current level (Basic, Advanced, or Global enterprise) and give me 3 next steps. If you can run programs here, download the kit and run these checks: python3 -m kit politica &lt;ficha.json&gt; and python3 -m kit maturidade. My company is:</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <h3 style="margin-top:32px">What's in the kit</h3>
@@ -781,7 +781,7 @@
 <li>a complete practice example from Atlas, a fictional company, with a good policy form and a bad one, 12 evaluation cases, two versions, evidence, and access permissions</li>
 </ul>
 <div class="cartoes3">
-<div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">Read all 3 parts: <a href="https://github.com/inematds/governanca-ia/blob/main/docs/01-basico.md" target="_blank" rel="noopener">Basic</a>, <a href="https://github.com/inematds/governanca-ia/blob/main/docs/02-avancado.md" target="_blank" rel="noopener">Advanced</a>, and <a href="https://github.com/inematds/governanca-ia/blob/main/docs/03-enterprise-global.md" target="_blank" rel="noopener">Global Enterprise</a> (in Portuguese).</p></div>
+<div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">Read all 3 parts: <a href="https://github.com/inematds/governanca-ia/blob/main/docs/01-basico.md" target="_blank" rel="noopener">Basic</a>, <a href="https://github.com/inematds/governanca-ia/blob/main/docs/02-avancado.md" target="_blank" rel="noopener">Advanced</a>, and <a href="https://github.com/inematds/governanca-ia/blob/main/docs/03-enterprise-global.md" target="_blank" rel="noopener">Global enterprise</a> (in Portuguese).</p></div>
 <div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit comes as a folder of files. Get it from <a href="https://github.com/inematds/governanca-ia" target="_blank" rel="noopener">github.com/inematds/governanca-ia</a>.</p></div>
 <div class="bloco"><h3>Are you technical?</h3><p class="mut">Find the commands and files in the <a href="https://github.com/inematds/governanca-ia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, follow the <a href="https://github.com/inematds/governanca-ia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
