@@ -1,0 +1,6 @@
+{"sessao": "s1", "agente": "cobranca", "projeto": "cliente-norte", "recurso_projeto": "cliente-norte", "acao": "ler", "credencial": "k-norte"}
+{"sessao": "s2", "agente": "cobranca", "projeto": "cliente-norte", "recurso_projeto": "compartilhado", "acao": "ler", "credencial": "k-norte"}
+{"sessao": "s3", "agente": "monitor", "projeto": "plataforma", "recurso_projeto": "cliente-sul", "acao": "ler", "credencial": "k-monitor"}
+{"sessao": "s4", "agente": "monitor", "projeto": "plataforma", "recurso_projeto": "cliente-sul", "acao": "escrever", "credencial": "k-monitor"}
+{"sessao": "s5", "agente": "relatorio", "projeto": "cliente-sul", "recurso_projeto": "cliente-norte", "acao": "ler", "credencial": "k-sul"}
+{"sessao": "s6", "agente": "relatorio", "projeto": "cliente-leste", "recurso_projeto": "cliente-leste", "acao": "ler", "credencial": "k-sul"}

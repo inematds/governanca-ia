@@ -1,0 +1,40 @@
+{
+  "nome": "cobranca-atlas",
+  "descricao": "Lê faturas vencidas, escreve o lembrete e agenda o envio.",
+  "dono": "Marta Ribeiro, gerente financeira (fictícia)",
+  "nivel_al": 4,
+  "teto_risco": "R2",
+  "ferramentas": [
+    {
+      "nome": "ler_faturas",
+      "risco": "R1"
+    },
+    {
+      "nome": "escrever_lembrete",
+      "risco": "R2"
+    },
+    {
+      "nome": "enviar_email_cliente",
+      "risco": "R4",
+      "pede_aprovacao": true
+    },
+    {
+      "nome": "emitir_estorno",
+      "risco": "R5",
+      "pede_aprovacao": true
+    }
+  ],
+  "aprovador_r5": "Paulo Nunes, diretor financeiro (fictício)",
+  "credencial": {
+    "escopo": "leitura do módulo de faturas + caixa de saída da cobrança",
+    "exclusiva": true
+  },
+  "registro": true,
+  "desligar": "desativar a chave do agente no cofre de segredos (dono ou TI, a qualquer hora)",
+  "alarme": "",
+  "evals": {
+    "arquivo": "evals/cobranca.json",
+    "ultima_rodada": "AAAA-MM-DD"
+  },
+  "revisao": "trimestral"
+}

@@ -1,0 +1,64 @@
+{
+  "consultado_em": "2026-12-20",
+  "aviso": "Mapa de partida para estudo, não é parecer jurídico. Leis mudam: confira a fonte oficial e a data antes de decidir.",
+  "jurisdicoes": {
+    "UE": {
+      "nome": "União Europeia",
+      "itens": [
+        {"nome": "AI Act — Regulamento (UE) 2024/1689", "o_que": "Lei de IA por risco: práticas proibidas, regras para modelos de uso geral (GPAI), obrigações para sistemas de alto risco e transparência.",
+         "datas": "Em vigor desde 01/08/2024. Proibições e letramento em IA: 02/02/2025. Modelos de uso geral: 02/08/2025. Transparência (art. 50): 02/08/2026.",
+         "multas": "Até 35 milhões de euros ou 7% do faturamento mundial nas práticas proibidas.",
+         "fonte": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"},
+        {"nome": "Omnibus Digital de IA — Regulamento (UE) 2026/1744", "o_que": "Ajustou o AI Act em 2026: adiou as obrigações de alto risco e ampliou o alívio para empresas menores.",
+         "datas": "Alto risco do Anexo III: 02/12/2027. Alto risco embutido em produto regulado (Anexo I): 02/08/2028.",
+         "fonte": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"},
+        {"nome": "GDPR — Regulamento (UE) 2016/679", "o_que": "Proteção de dados pessoais; vale junto com o AI Act para qualquer IA que trate dado de pessoa na UE.",
+         "fonte": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"}
+      ]
+    },
+    "BR": {
+      "nome": "Brasil",
+      "itens": [
+        {"nome": "LGPD — Lei 13.709/2018", "o_que": "Proteção de dados pessoais, fiscalizada pela ANPD. Vale para agente que lê, guarda ou envia dado de pessoa.",
+         "fonte": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"},
+        {"nome": "PL 2338/2023 (marco da IA)", "o_que": "Projeto de lei de IA por risco. Aprovado no Senado em 10/12/2024; na Câmara, aguardando deliberação em Plenário. Ainda não é lei.",
+         "fonte": "https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pl-2338-2023"}
+      ]
+    },
+    "EUA": {
+      "nome": "Estados Unidos",
+      "itens": [
+        {"nome": "Sem lei federal geral de IA", "o_que": "O governo federal age por ordens executivas e agências; as regras mais duras vêm dos estados.",
+         "fonte": "https://www.nist.gov/itl/ai-risk-management-framework"},
+        {"nome": "Colorado — SB 26-189", "o_que": "Substituiu a lei de IA de 2024 por regras sobre decisões automatizadas (ADMT).",
+         "datas": "Vigência prevista: 01/01/2027.",
+         "fonte": "https://www.skadden.com/insights/publications/2026/06/colorado-repeals-and-replaces-its-ai-act"}
+      ]
+    },
+    "CN": {
+      "nome": "China",
+      "itens": [
+        {"nome": "Medidas para IA generativa (2023) e rotulagem de conteúdo gerado por IA", "o_que": "Serviço de IA generativa ao público precisa seguir as medidas; conteúdo gerado por IA precisa de rótulo.",
+         "datas": "Rotulagem obrigatória (norma GB 45438-2025): 01/09/2025.",
+         "fonte": "https://loeb.com/en/insights/publications/2025/03/chinas-ai-labeling-measures-and-mandatory-national-standards-take-effect-september-1"}
+      ]
+    },
+    "UK": {
+      "nome": "Reino Unido",
+      "itens": [
+        {"nome": "Sem lei geral de IA", "o_que": "Abordagem por princípios, aplicada por cada regulador do setor (dados, finanças, saúde, concorrência).",
+         "fonte": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach"}
+      ]
+    }
+  },
+  "normas_globais": [
+    {"nome": "NIST AI RMF 1.0 (jan/2023)", "o_que": "Estrutura voluntária de gestão de risco de IA em 4 funções: Governar, Mapear, Medir, Gerenciar. Perfil de IA generativa: NIST AI 600-1 (jul/2024).", "fonte": "https://www.nist.gov/itl/ai-risk-management-framework"},
+    {"nome": "NIST CAISI — Iniciativa de Padrões para Agentes de IA (fev/2026)", "o_que": "Trabalho público sobre padrões, protocolos abertos e identidade e autorização de agentes.", "fonte": "https://www.nist.gov/caisi/ai-agent-standards-initiative"},
+    {"nome": "ISO/IEC 42001:2023", "o_que": "Sistema de gestão de IA (como a ISO 27001 é para segurança). Certificável.", "fonte": "https://www.iso.org/standard/81230.html"},
+    {"nome": "ISO/IEC 23894:2023", "o_que": "Orientação para gestão de risco de IA (não certifica).", "fonte": "https://www.iso.org/standard/77304.html"},
+    {"nome": "ISO/IEC 42005:2025", "o_que": "Avaliação de impacto de sistemas de IA.", "fonte": "https://www.iso.org/standard/42005"},
+    {"nome": "OWASP Top 10 para aplicações com LLM (2025)", "o_que": "Os 10 riscos mais comuns: injeção de prompt, vazamento de dado sensível, cadeia de fornecimento, envenenamento, saída mal tratada, agência excessiva e outros.", "fonte": "https://genai.owasp.org/llm-top-10/"},
+    {"nome": "OWASP Top 10 para aplicações agênticas (2026)", "o_que": "Riscos próprios de agentes, como sequestro de objetivo, mau uso de ferramenta, abuso de identidade e privilégio, falhas em cascata e agente fora de controle.", "fonte": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026"},
+    {"nome": "Princípios de IA da OCDE (atualizados em maio/2024)", "o_que": "Referência adotada por dezenas de países: IA confiável, transparente, robusta e com responsabilização.", "fonte": "https://oecd.ai/en/ai-principles"}
+  ]
+}

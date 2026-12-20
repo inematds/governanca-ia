@@ -1,0 +1,37 @@
+{
+  "base": {
+    "horas_por_tarefa": 0.5,
+    "tarefas_mes": 400,
+    "custo_hora": 60,
+    "taxa_erro": 0.08
+  },
+  "medicoes": [
+    {
+      "dia": 30,
+      "horas_humanas_por_tarefa": 0.25,
+      "tarefas_total": 400,
+      "tarefas_aceitas": 340,
+      "taxa_erro": 0.07,
+      "custo_automacao_mes": 3000,
+      "receita_incremental": 0
+    },
+    {
+      "dia": 60,
+      "horas_humanas_por_tarefa": 0.15,
+      "tarefas_total": 410,
+      "tarefas_aceitas": 385,
+      "taxa_erro": 0.05,
+      "custo_automacao_mes": 2500,
+      "receita_incremental": 1500
+    },
+    {
+      "dia": 90,
+      "horas_humanas_por_tarefa": 0.1,
+      "tarefas_total": 420,
+      "tarefas_aceitas": 405,
+      "taxa_erro": 0.03,
+      "custo_automacao_mes": 2200,
+      "receita_incremental": 3000
+    }
+  ]
+}

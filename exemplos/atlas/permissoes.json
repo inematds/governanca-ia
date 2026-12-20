@@ -1,0 +1,12 @@
+[
+  {
+    "de": "cliente-norte",
+    "para": "compartilhado",
+    "acao": "ler"
+  },
+  {
+    "de": "plataforma",
+    "para": "cliente-sul",
+    "acao": "ler"
+  }
+]

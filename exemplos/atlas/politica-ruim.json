@@ -1,0 +1,27 @@
+{
+  "nome": "agente-financeiro",
+  "dono": "TI",
+  "nivel_al": 5,
+  "teto_risco": "R3",
+  "ferramentas": [
+    {
+      "nome": "ler_faturas",
+      "risco": "R1"
+    },
+    {
+      "nome": "enviar_email_cliente",
+      "risco": "R4"
+    },
+    {
+      "nome": "emitir_estorno",
+      "risco": "R5"
+    }
+  ],
+  "credencial": {
+    "escopo": "",
+    "exclusiva": false
+  },
+  "registro": false,
+  "desligar": "",
+  "evals": {}
+}
