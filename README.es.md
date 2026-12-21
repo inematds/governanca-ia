@@ -27,6 +27,8 @@ de madurez también están disponibles en inglés y español. Los demás comando
 
 Guía completa: **https://inematds.github.io/governanca-ia/guia/es/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=5Aln8R7CsEA
+
 Construir desde cero: [PT](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
 ## Solicitud para pegar en tu IA

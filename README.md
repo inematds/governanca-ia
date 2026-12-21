@@ -26,6 +26,8 @@ português.
 
 Guia completo: **https://inematds.github.io/governanca-ia/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=5Aln8R7CsEA
+
 Construir do zero: [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
 ## Pedido para colar na sua IA

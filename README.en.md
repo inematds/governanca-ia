@@ -18,6 +18,8 @@ The kit runs on Python 3 with no dependencies or internet access. The guide is a
 
 Full guide: **https://inematds.github.io/governanca-ia/guia/en/**
 
+🎬 Video: https://www.youtube.com/watch?v=5Aln8R7CsEA
+
 Build from scratch: [PT](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
 ## Prompt to paste into your AI
