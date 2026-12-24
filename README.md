@@ -74,6 +74,28 @@ quanto pode dar errado.
 | `maturidade` | 15 perguntas: em que nível você está (Básico, Avançado, Enterprise global) e as 3 próximas ações |
 | `jurisdicao --paises UE,BR,EUA` | mapa de leis e normas por país com fonte e data da consulta; `--normas` |
 
+## O que vem no kit
+
+Este kit serve para você decidir o que cada agente de IA pode fazer sozinho, ver o que ainda falta controlar e guardar a prova do que foi feito. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Régua de risco R1 a R5](kit/risco.py)**: classifica a ação que você descreve e diz se o agente pode executar ou se precisa pedir aprovação.
+- **[Ficha de política e conferidor](modelos/politica-agente.json)**: registra dono, limites e como desligar cada agente; o conferidor dá nota de 0 a 10 e aponta o que falta.
+- **[Diagnóstico de maturidade](kit/maturidade.py)**: faz 15 perguntas de sim ou não, mostra o seu nível e sugere até 3 próximas ações.
+- **[Teste antes de trocar de versão](kit/evals.py)**: compara respostas salvas da versão antiga e da nova e diz se a nova pode subir ou se piorou.
+- **[Livro de evidências](kit/evidencias.py)**: guarda cada etapa, do pedido à entrega, e acusa linha alterada ou entrega sem validação.
+- **[Separação entre clientes](kit/isolamento.py)**: lê o registro de acessos que você exporta e acusa acesso sem permissão e chave usada em mais de um projeto.
+- **[Conta de valor](kit/valor.py)**: calcula horas economizadas, custo, erros e retorno aos 30, 60 e 90 dias, com os números que você informa.
+- **[Mapa de leis por país](kit/dados/jurisdicoes.json)**: lista leis e normas de UE, Brasil, EUA, China e Reino Unido, com fonte e data; não é parecer jurídico.
+
+**O que vem junto**
+
+- **[Método em 3 partes](docs/)**: explica o que fazer no Básico, no Avançado e no Enterprise global, com 5 perguntas de checagem em cada um.
+- **[Playbook passo a passo](PLAYBOOK.md)**: leva da pasta vazia ao primeiro agente governado, com pedidos prontos para a IA e conferência semanal.
+- **[Exemplo da empresa Atlas](exemplos/atlas/)**: mostra fichas, casos de teste, evidências, acessos e valores de uma empresa fictícia, com números inventados.
+- **[Testes do kit](tests/test_kit.py)**: confere se as funções do programa respondem como esperado no seu computador.
+
 ## O processo, do início ao fim
 
 🧠 = você · ⚙️ = script do kit (sem IA, sem internet) · 🤖 = a IA trabalhando por você

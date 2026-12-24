@@ -65,6 +65,28 @@ An AL5 agent can run autonomously and still be authorized only for R1 and R2. Au
 | `maturidade` | asks 15 questions to identify your level (Basic, Advanced, Global enterprise) and your next 3 actions |
 | `jurisdicao --paises UE,BR,EUA` | maps laws and standards by country, with sources and the date checked. Supports `--normas` |
 
+## What’s in the kit
+
+This kit helps you decide what each AI agent can do on its own, spot gaps in your controls, and keep evidence of what was done. Here’s what you get:
+
+**Core tools**
+
+- **[R1–R5 risk scale](kit/risco.py)**: rates the action you describe and tells you whether the agent can act on its own or needs to ask for approval.
+- **[Policy form and checker](modelos/politica-agente.json)**: records each agent’s owner, limits, and shutdown procedure. The checker scores the form from 0 to 10 and flags anything missing.
+- **[Maturity assessment](kit/maturidade.py)**: asks 15 yes-or-no questions, shows your current level, and suggests up to three next steps.
+- **[Evals before switching versions](kit/evals.py)**: compares saved responses from the old and new versions and tells you whether the new version can be rolled out or performs worse.
+- **[Evidence log](kit/evidencias.py)**: records every step from request to delivery and flags altered entries or deliveries that skipped validation.
+- **[Separate client environments](kit/isolamento.py)**: checks your exported access log and flags unauthorized access and any key used in more than one project.
+- **[Value delivered](kit/valor.py)**: uses the numbers you enter to calculate hours saved, costs, errors, and return on investment at 30, 60, and 90 days.
+- **[Guide to laws by country](kit/dados/jurisdicoes.json)**: lists laws and standards for the EU, Brazil, the U.S., China, and the U.K., with sources and dates. It does not provide legal advice.
+
+**What’s included**
+
+- **[Three-part method](docs/)**: explains what to do at the Basic, Advanced, and Global enterprise levels, with five check questions for each level.
+- **[Step-by-step playbook](PLAYBOOK.en.md)**: takes you from an empty folder to your first agent with controls in place, with ready-to-use AI prompts and a weekly review.
+- **[Atlas company example](exemplos/atlas/)**: shows policy forms, test cases, evidence, access records, and value metrics for Atlas, a fictional company with made-up numbers.
+- **[Kit tests](tests/test_kit.py)**: checks that the kit’s functions work as expected on your computer.
+
 ## The process from start to finish
 
 🧠 = you · ⚙️ = kit script (no AI, no internet) · 🤖 = AI working on your behalf

@@ -75,6 +75,28 @@ tu intervención. El riesgo indica qué tan graves pueden ser las consecuencias 
 | `maturidade` | hace 15 preguntas para determinar en qué nivel estás (Básico, Avanzado, Enterprise global) e indicar las 3 próximas acciones |
 | `jurisdicao --paises UE,BR,EUA` | muestra un mapa de leyes y normas por país con la fuente y la fecha de consulta (`--normas`) |
 
+## Qué incluye el kit
+
+Este kit te ayuda a decidir qué puede hacer cada agente de IA por su cuenta, ver qué falta por controlar y guardar la evidencia de lo que se hizo. Para eso, recibes lo siguiente:
+
+**Las herramientas principales**
+
+- **[Escala de riesgo R1 a R5](kit/risco.py)**: clasifica la acción que describes y te dice si el agente puede ejecutarla por su cuenta o si debe pedir aprobación.
+- **[Ficha de reglas y verificador](modelos/politica-agente.json)**: registra quién es responsable de cada agente, cuáles son sus límites y cómo desactivarlo. El verificador le da a la ficha una calificación de 0 a 10 y señala lo que falta.
+- **[Diagnóstico de madurez](kit/maturidade.py)**: te hace 15 preguntas de sí o no, te muestra tu nivel y te sugiere hasta 3 acciones para avanzar.
+- **[Prueba de regresión antes de cambiar de versión](kit/evals.py)**: compara las respuestas guardadas de la versión anterior con las de la nueva y te dice si puedes poner en uso la nueva versión o si da peores resultados.
+- **[Libro de evidencias](kit/evidencias.py)**: deja constancia de cada paso, desde la solicitud hasta la entrega, y señala si se modificó alguna línea del registro o si hubo una entrega sin validar.
+- **[Separación entre clientes](kit/isolamento.py)**: revisa el registro de accesos que exportas y señala si hubo accesos sin permiso o si se usó la misma clave en más de un proyecto.
+- **[Medición del valor](kit/valor.py)**: calcula las horas ahorradas, el costo, los errores y el retorno a los 30, 60 y 90 días con los datos que ingresas.
+- **[Mapa de leyes por país](kit/dados/jurisdicoes.json)**: enumera leyes y normas de la Unión Europea, Brasil, Estados Unidos, China y el Reino Unido, con sus fuentes y fechas. No constituye un dictamen jurídico.
+
+**Qué más incluye**
+
+- **[Método en 3 partes](docs/)**: explica qué hacer en Básico, Avanzado y Enterprise global, con 5 preguntas para comprobar si completaste cada nivel.
+- **[Playbook paso a paso](PLAYBOOK.es.md)**: te guía desde una carpeta vacía hasta tu primer agente con reglas y controles, con instrucciones listas para darle a la IA y una revisión semanal.
+- **[Ejemplo de la empresa Atlas](exemplos/atlas/)**: muestra las fichas, los casos de prueba, las evidencias, los registros de acceso y los resultados de la medición del valor de una empresa ficticia, con cifras inventadas.
+- **[Pruebas del kit](tests/test_kit.py)**: comprueba que las funciones del programa den los resultados esperados en tu computadora.
+
 ## El proceso, de principio a fin
 
 🧠 = tú · ⚙️ = script del kit (sin IA ni conexión a internet) · 🤖 = la IA trabajando por ti
