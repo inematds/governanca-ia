@@ -74,6 +74,13 @@ quanto pode dar errado.
 | `maturidade` | 15 perguntas: em que nível você está (Básico, Avançado, Enterprise global) e as 3 próximas ações |
 | `jurisdicao --paises UE,BR,EUA` | mapa de leis e normas por país com fonte e data da consulta; `--normas` |
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o programa roda no seu computador sem cobrar por uso. Você só gasta se pedir ajuda a uma IA, como Claude Code ou Codex: aí conta o limite da sua assinatura. Confira o preço no site oficial. Dá para fazer tudo à mão, sem IA.
+
+- **🧠 IA:** Opcional. Faz perguntas sobre seus agentes, classifica as ações, preenche as fichas e sugere próximos passos. Gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Régua de risco, nota da ficha, testes, evidências, isolamento, conta de valor e mapa de leis. Roda em Python 3, sem internet e sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você decidir o que cada agente de IA pode fazer sozinho, ver o que ainda falta controlar e guardar a prova do que foi feito. Para isso, você recebe:

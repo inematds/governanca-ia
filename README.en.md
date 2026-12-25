@@ -65,6 +65,13 @@ An AL5 agent can run autonomously and still be authorized only for R1 and R2. Au
 | `maturidade` | asks 15 questions to identify your level (Basic, Advanced, Global enterprise) and your next 3 actions |
 | `jurisdicao --paises UE,BR,EUA` | maps laws and standards by country, with sources and the date checked. Supports `--normas` |
 
+## How much it costs
+
+The guide and the kit are free, and the program runs on your computer with no usage fees. You only spend anything if you ask an AI for help, such as Claude Code or Codex: in that case, it counts against your subscription limit. Check the pricing on the official website. You can do everything by hand, without AI.
+
+- **🧠 AI:** Optional. It asks questions about your agents, classifies the actions, fills out the policy sheets, and suggests next steps. It uses your plan's limit.
+- **⚙️ Software, no AI:** Risk scale, policy sheet score, tests, evidence, isolation, value calculation, and guide to laws. It runs on Python 3, offline, and uses no AI.
+
 ## What’s in the kit
 
 This kit helps you decide what each AI agent can do on its own, spot gaps in your controls, and keep evidence of what was done. Here’s what you get:

@@ -75,6 +75,13 @@ tu intervención. El riesgo indica qué tan graves pueden ser las consecuencias 
 | `maturidade` | hace 15 preguntas para determinar en qué nivel estás (Básico, Avanzado, Enterprise global) e indicar las 3 próximas acciones |
 | `jurisdicao --paises UE,BR,EUA` | muestra un mapa de leyes y normas por país con la fuente y la fecha de consulta (`--normas`) |
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y el programa funciona en tu computadora sin cobrar por uso. Solo gastas si le pides ayuda a una IA, como Claude Code o Codex: en ese caso cuenta el límite de tu suscripción. Revisa el precio en el sitio oficial. Puedes hacer todo a mano, sin IA.
+
+- **🧠 IA:** Opcional. Hace preguntas sobre tus agentes, clasifica las acciones, llena las fichas y sugiere los próximos pasos. Gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Escala de riesgo, puntaje de la ficha, pruebas, evidencias, separación entre clientes, cálculo del valor y mapa de leyes. Funciona con Python 3, sin internet y sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a decidir qué puede hacer cada agente de IA por su cuenta, ver qué falta por controlar y guardar la evidencia de lo que se hizo. Para eso, recibes lo siguiente:
